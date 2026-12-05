@@ -1,8 +1,12 @@
-<%= javascript_include_tag('http://momentjs.com/downloads/moment.min.js') %>
-<% fullcalendar = '//cdnjs.cloudflare.com/ajax/libs/fullcalendar/2.0.0' %>
-<%= javascript_include_tag("#{fullcalendar}/fullcalendar.min.js") %>
-<%= javascript_include_tag("#{fullcalendar}/lang/ja.js") %>
-<%= javascript_include_tag("#{fullcalendar}/gcal.js") %>
-<%= stylesheet_link_tag("#{fullcalendar}/fullcalendar.css") %>
+<% content_for :head do %>
+  <%# FullCalendar 2.0.0 は jQuery と moment.js が前提なので、まとめて CDN から読む %>
+  <% cdnjs = "https://cdnjs.cloudflare.com/ajax/libs" %>
+  <%= javascript_include_tag "#{cdnjs}/jquery/2.1.1/jquery.min.js" %>
+  <%= javascript_include_tag "#{cdnjs}/moment.js/2.8.4/moment.min.js" %>
+  <%= javascript_include_tag "#{cdnjs}/fullcalendar/2.0.0/fullcalendar.min.js" %>
+  <%= javascript_include_tag "#{cdnjs}/fullcalendar/2.0.0/lang/ja.js" %>
+  <%= stylesheet_link_tag "#{cdnjs}/fullcalendar/2.0.0/fullcalendar.css" %>
+<% end %>
+
 <h1>SampleCalendar</h1>
-<div id='calendar'></div>
+<div id="calendar" data-controller="calendar" data-calendar-events-url-value="<%= availability_get_path %>"></div>
